@@ -97,7 +97,9 @@ Note: options prefixed with # are not yet available.
 | `consumerids`            | *Required* - a list of 1 or more consumer modules this module will provide for.<br><br> **Possible values:** An array of strings exactly matching the ID of one or more MMM-ChartDisplay modules <br> **Default value:** none
 | `id`         | *Required* - The unique ID of this provider module<br><br> **Possible values:** any unique string<br> **Default value:** none
 | `showDom`         | *Optional* - If true, the output from the formatted query results is displayed on the MM display. if dhowdom is true, the module must have a position varible set.<br><br> **Possible values:** true or false<br> **Default value:** false
-| `#DBclear`| *Optional* - Determines if all saved DBs linked to this Module ID should be deleted befor any feeds are processed<br><br> **Possible values:** True,False <br> **Default value:** True
+| `#DBclear`| *Optional* - Determines if all saved DBs linked to this Module ID should be deleted befor any feeds are processed<br><br> **Possible values:** True,False <br> 
+| `refreshtype`| *Optional* - Determines if only new data received by SQLEngine is passed onto the consumer, or if all data received so far is sent<br><br> **Possible values:** NEW,FULL **Default value** NEW <br> 
+**Default value:** True
 | `#datafeeds`        | *Required* - An array of one or more data feed definitions, see below for the datafeed configuration options 
 | `#dataFeed Format`            |
 |  `#datasetid`|*Optional* -  Id of the dataset used in the SQL<br><br> **Possible values:** Any unique string. <br> **Default value:** id_n, where n = datafeed instance, i.e. first datafeed is 1, second is 2 etc
@@ -116,6 +118,9 @@ Note: options prefixed with # are not yet available.
 | `#dataoutput_NDTF `        | *Optional* - if the NDTF format feed should be published<br><br> **Possible values:** True,False <br> **Default value:** True
 | `#dataoutput_RSS `        | *Optional* - if the RSS format feed should be published<br><br> **Possible values:** True,False <br> **Default value:** False
 | `#file`            |*Optional* - The filename, with path, where the output NDTF feed will be written regardless if the feed is published<br><br> **Possible values:** Any valid filename and path string <br> **Default value:** none
+
+###Note on refreshtype
+if using the default of NEW, and the consumer-display is also NEW, then if multiple sets of data are processed through SQLEngine through to the consumer-display, then any sorting will be incorrect as each batch of data is correctly sorted, but they are appended to the previous data. To overcome this, use FULL option, here and in consumer-display. Also set saveToDisk: true and a diskDBPath entry. This ensures that each new batch of data added to the database is correctly appended, and then ALL data is extracted in the correct sort order.
 
 ### Example configuration
 
