@@ -302,7 +302,8 @@ module.exports = NodeHelper.create({
 			self.payloads[moduleinstance].Payload = Utilities.NDTF2RSS(
 				this.configurations.configuration[moduleinstance].RSSTitle,
 				tempNDTF,
-				NDTFpayload.JSONsource
+				NDTFpayload.JSONsource,
+				this.configurations.configuration[moduleinstance].RSSiconClass
 			);
 			self.payloads[moduleinstance].PayloadType = "RSS";
 		} else {

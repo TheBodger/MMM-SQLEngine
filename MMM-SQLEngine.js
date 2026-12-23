@@ -22,6 +22,7 @@ Module.register("MMM-SQLEngine", {
 
 		outputType: "RSS", //options RSS or NDTF, this is the type of data we will output to the consumer
 		RSSTitle: "", //the title to use when RSS output is used
+		RSSURL: "", //the URL to use when RSS output is used for the icon
 
 	},
 
@@ -61,7 +62,7 @@ Module.register("MMM-SQLEngine", {
 	 */
 	socketNotificationReceived: function (notification, payload) {
 
-		console.log(this.name + " received a socket notification: " + notification + " with payload:" + JSON.stringify(payload, null, 2));
+		console.log(this.name + " received a socket notification: " + notification);// + " with payload:" + JSON.stringify(payload, null, 2));
 
 		if (notification === "NEW_DATA") {
 			if (this.identifier == payload.TargetInstanceID) { //only process updates that are for this module instance
