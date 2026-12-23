@@ -267,7 +267,7 @@ module.exports = NodeHelper.create({
 			NDTFItems.forEach(function (item) {
 				var key = NDTFItem.gethashCode(item.subject + item.object + item.timestamp); //can include value if really needed
 
-				if (!self.payloadTracker.addItem(moduleinstance, key)) {
+				if (!self.payloadTracker.addItem(moduleinstance, key) || self.configurations.configuration[moduleinstance].refreshtype == "FULL") {
 					self.payloads[moduleinstance].Payload.NDTF.push(item);
 				}
 			});
@@ -292,11 +292,12 @@ module.exports = NodeHelper.create({
 			NDTFpayload.NDTF.forEach(function (item) {
 				var key = NDTFItem.gethashCode(item.subject + item.object + item.timestamp); //can include value if really needed
 
-				if (!self.payloadTracker.getItem(moduleinstance, key)) {
+				if (!self.payloadTracker.getItem(moduleinstance, key) || self.configurations.configuration[moduleinstance].refreshtype == "FULL") {
 					tempNDTF.push(item);
 					self.payloadTracker.sentItem(moduleinstance, key);
 				}
 			});
+
 
 			self.payloads[moduleinstance].Payload = Utilities.NDTF2RSS(
 				this.configurations.configuration[moduleinstance].RSSTitle,

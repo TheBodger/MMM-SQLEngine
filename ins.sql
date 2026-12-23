@@ -1,4 +1,4 @@
-﻿-- Script Date: 30/03/2026 23:31  - ErikEJ.SqlCeScripting version 3.5.2.103
+﻿-- Script Date: 31/03/2026 11:35  - ErikEJ.SqlCeScripting version 3.5.2.103
 INSERT INTO [data] ([subject],[object],[timestamp],[value]) VALUES (
 'Diesel_Prices','00008759c79a869b9f324a75570897e003020b74a973836ff272eb4bbe86dcfe',1774419180000,'159.9');
 INSERT INTO [data] ([subject],[object],[timestamp],[value]) VALUES (

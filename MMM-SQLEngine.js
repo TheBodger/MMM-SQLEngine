@@ -11,6 +11,8 @@ Module.register("MMM-SQLEngine", {
 		// Path to the on-disk sqlite database file that will receive the persisted `data` table.
 		diskDBPath: "",
 
+		refreshtype: "NEW", //options are NEW or FULL, NEW means send new data only , FULL means send all the data. This option needs to match the consumer config
+
 		sqlParams: {
 			sqlUseDB: false, // if true then the sqlDB and sqlDBName parameters must be provided and the database will be ready to attache and used in the query,
 			sqlDB: "path/to/database.db", // provides ability to load a database from the filesystem that can then be used in the query
