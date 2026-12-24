@@ -201,14 +201,14 @@ module.exports = NodeHelper.create({
 		const countRows = this.database[moduleinstance].prepare("select count(*) as count from data").get()
 			.count;
 
-		console.log(
-			"Data inserted into database for module instance " +
-				moduleinstance +
-				", rows inserted:" +
-				payload.Payload.NDTF.length +
-				" , current data total:" +
-				countRows
-		);
+		//console.log(
+		//	"Data inserted into database for module instance " +
+		//		moduleinstance +
+		//		", rows inserted:" +
+		//		payload.Payload.NDTF.length +
+		//		" , current data total:" +
+		//		countRows
+		//);
 	},
 
 	getQueryResult(moduleinstance) {
@@ -221,7 +221,7 @@ module.exports = NodeHelper.create({
 		if (res.length == 0) {
 			console.log("Query result for module instance " + moduleinstance + ", NO DATA RETURNED FROM QUERY");
 		} else {
-			console.log("Query result for module instance " + moduleinstance + ", rows returned:" + res.length);
+			//console.log("Query result for module instance " + moduleinstance + ", rows returned:" + res.length);
 		}
 
 		return res;
@@ -237,7 +237,7 @@ module.exports = NodeHelper.create({
 
 		var self = this;
 
-		console.log("Processing payload for module instance " + moduleinstance + ", payload type:" + payload.PayloadType);
+		//console.log("Processing payload for module instance " + moduleinstance + ", payload type:" + payload.PayloadType);
 
 		if (!this.payloads[moduleinstance].PayloadType) {
 			this.payloads[moduleinstance].PayloadType = payload.PayloadType;
@@ -297,7 +297,6 @@ module.exports = NodeHelper.create({
 					self.payloadTracker.sentItem(moduleinstance, key);
 				}
 			});
-
 
 			self.payloads[moduleinstance].Payload = Utilities.NDTF2RSS(
 				this.configurations.configuration[moduleinstance].RSSTitle,
